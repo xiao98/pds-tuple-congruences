@@ -1,0 +1,16 @@
+k=16 j=1: v3(a,b,c,d)=(0,1,1,0) precision=0 [40000 values]
+k=16 j=2: v3(a,b,c,d)=(1,1,5,6) precision=2 [13333 values] b/a=? c/a=0/1 (mod 3^1)
+k=16 j=3: v3(a,b,c,d)=(1,1,6,7) precision=3 [4444 values] b/a=? c/a=0/1 (mod 3^2)
+k=16 j=4: v3(a,b,c,d)=(1,1,7,8) precision=4 [1481 values] b/a=? c/a=0/1 (mod 3^3)
+k=16 j=5: v3(a,b,c,d)=(1,1,8,9) precision=5 [493 values] b/a=? c/a=0/1 (mod 3^4)  (1-xV)(1-yV) candidates: []  single: ['1*2^13', '-1*2^-14']
+k=16 j=6: v3(a,b,c,d)=(1,1,9,10) precision=6 [164 values] b/a=? c/a=0/1 (mod 3^5)  (1-xV)(1-yV) candidates: []  single: ['1*2^13']
+k=16 j=7: v3(a,b,c,d)=(1,1,10,11) precision=7 [54 values] b/a=? c/a=0/1 (mod 3^6)  (1-xV)(1-yV) candidates: []  single: ['1*2^13']
+
+k=20 j=1: v3(a,b,c,d)=(0,1,1,0) precision=0 [40000 values]
+k=20 j=2: v3(a,b,c,d)=(2,1,4,5) precision=3 [13333 values]
+k=20 j=3: v3(a,b,c,d)=(2,1,5,6) precision=4 [4444 values]
+k=20 j=4: v3(a,b,c,d)=(2,1,6,7) precision=5 [1481 values]
+k=20 j=5: v3(a,b,c,d)=(2,1,7,8) precision=6 [493 values]  (1-xV)(1-yV) candidates: []  single: []
+k=20 j=6: v3(a,b,c,d)=(2,1,8,9) precision=7 [164 values]  (1-xV)(1-yV) candidates: []  single: []
+k=20 j=7: v3(a,b,c,d)=(2,1,9,10) precision=8 [54 values]  (1-xV)(1-yV) candidates: []  single: []
+

@@ -7,3 +7,4 @@ LETTER_plain.txt
 arxiv_submission/
 zenodo_upload/
 LETTER_followup.txt
+*.npy

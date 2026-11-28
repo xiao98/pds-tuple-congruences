@@ -14,6 +14,9 @@ Status: computer-assisted (Radu's algorithm). Not formalised, not refereed.
 
 Write-up: `note.pdf`, archived at Zenodo, DOI [10.5281/zenodo.24621558](https://doi.org/10.5281/zenodo.24621558).
 
+See also `CONJECTURE.md`: a conjectural explicit 3-adic limit formula for A_k(3^j m), k = 2 (mod 4),
+with numerical evidence (not proved).
+
 ## Method
 
 Radu's lemma (Radu, Ramanujan J. 20 (2009), Lemma 4.5; Radu–Sellers, IJNT 7 (2011),
