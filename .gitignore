@@ -5,3 +5,4 @@ LETTER_plain.txt
 *.log
 *.out
 arxiv_submission/
+zenodo_upload/
