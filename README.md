@@ -55,10 +55,10 @@ To reproduce (Python 3, numpy for the last one):
 
 ## What to double-check before relying on this
 
-- The lemma is taken from restatements; the original papers (paywalled) were not read. Three
-  author groups restate it identically and 15 of their worked examples reproduce exactly;
-  in two other papers some printed bounds are larger than the formula gives (apparent slips).
-  The check to index 30000 covers the bound with a margin of more than 10× in every case.
+- The statement of the lemma was compared with the authors' version of Radu-Sellers (Lemma 2.4)
+  and with Radu's PhD thesis (RISC, 2010); the journal version of Radu (2009) was not consulted.
+  That the matrices [[1,0],[d,1]], d | N, represent all double cosets for N = 12 follows from
+  Lemma 2.45 of the thesis, since gcd(d, N/d) <= 2 for every d | 12. See `note.pdf`.
 - Conjectures 6.1 and 6.2 (2-adic, all k) are not addressed here.
 
 Hao XIAO, 2026-11-27. Produced with AI assistance (Claude).

@@ -50,7 +50,7 @@ Conjecture~6.4 of \cite{YM}. Conjectures~6.1 and~6.2 of \cite{YM} are not consid
 \section{Radu's lemma}
 
 We recall the criterion of Radu \cite[Lemma~4.5]{Radu}, in the form given by Radu and Sellers
-\cite[Lemma~2.4]{RS}. We use the statement as it is reproduced in \cite{W1} and \cite{W2}.
+\cite[Lemma~2.4]{RS}; the same statement is reproduced in \cite{W1} and \cite{W2}.
 
 For a positive integer $M$ let $R(M)$ be the set of integer sequences $r=(r_\delta)_{\delta\mid M}$
 indexed by the positive divisors of $M$, and define $c_r(n)$ by
@@ -97,10 +97,14 @@ If $c_r(mn+t')\equiv 0\pmod u$ for all $t'\in P_{m,r}(t)$ and all $0\le n\le\lfl
 $c_r(mn+t')\equiv 0\pmod u$ for all $t'\in P_{m,r}(t)$ and all $n\ge 0$.
 \end{lemma}
 
-When $N$ or $N/2$ is squarefree, the matrices
-$\gamma_\delta=\bigl(\begin{smallmatrix}1&0\\ \delta&1\end{smallmatrix}\bigr)$, $\delta\mid N$,
-form a complete set of representatives of $\Gamma_0(N)\backslash\Gamma/\Gamma_\infty$; this is
-the case for $N=6$ and $N=12$ used below.
+By \cite[Lemma~2.45]{RaduThesis}, a complete set of representatives of
+$\Gamma_0(N)\backslash\Gamma/\Gamma_\infty$ is obtained by taking, for each $\delta\mid N$,
+matrices $\bigl(\begin{smallmatrix}x&*\\ \delta&*\end{smallmatrix}\bigr)\in\Gamma$ with $x$ running
+over representatives of $(\mathbb Z/\gcd(\delta,N/\delta)\mathbb Z)^{*}$ coprime to $\delta$.
+If $\gcd(\delta,N/\delta)\le 2$ for all $\delta\mid N$, one may take $x=1$ throughout, so the
+matrices $\gamma_\delta=\bigl(\begin{smallmatrix}1&0\\ \delta&1\end{smallmatrix}\bigr)$,
+$\delta\mid N$, form a complete set of representatives. This is the case for $N=6$
+(squarefree; see also \cite[Lemma~2.6]{RS}) and for $N=12$, the two levels used below.
 
 \section{Proof of Theorem~\ref{main}}
 
@@ -174,8 +178,9 @@ moduli can be replaced by a higher power of $3$.
 \end{itemize}
 
 \begin{remark}
-The proof has not been formalised and has not yet been checked by anyone else. I worked from
-the restatements of Lemma~\ref{radu} in \cite{W1,W2}, not from the original articles. The
+The proof has not been formalised and has not yet been checked by anyone else. The statement
+of Lemma~\ref{radu} was compared with the authors' version of \cite{RS} and with
+\cite{RaduThesis}; the journal version of \cite{Radu} was not consulted. The
 computations and this note were produced with AI assistance (Claude); the argument reduces to
 the finite check described above, which can be rerun with the public code.
 \end{remark}
@@ -183,6 +188,8 @@ the finite check described above, which can be rerun with the public code.
 \begin{thebibliography}{9}
 \bibitem{Radu} S.~Radu, An algorithmic approach to Ramanujan's congruences,
 \emph{Ramanujan J.} \textbf{20} (2009), 215--251.
+\bibitem{RaduThesis} S.~Radu, \emph{An algorithmic approach to Ramanujan's congruences and
+related problems}, PhD thesis, RISC, Johannes Kepler University Linz, 2010.
 \bibitem{RS} S.~Radu and J.~A.~Sellers, Congruence properties modulo 5 and 7 for the pod
 function, \emph{Int. J. Number Theory} \textbf{7} (2011), 2249--2259.
 \bibitem{W1} A.~Singh and R.~Barman, Proof of some conjectural congruences of da Silva and Sellers, arXiv:2110.14159, Section~2.
