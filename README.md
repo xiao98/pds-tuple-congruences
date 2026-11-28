@@ -12,6 +12,8 @@ Let f_m = ∏_{j≥1}(1 − q^{mj}) and Σ A_k(n) q^n = (f_6 / (f_1 f_2 f_3))^k.
 
 Status: computer-assisted (Radu's algorithm). Not formalised, not refereed.
 
+Write-up: `note.pdf`, archived at Zenodo, DOI [10.5281/zenodo.24621558](https://doi.org/10.5281/zenodo.24621558).
+
 ## Method
 
 Radu's lemma (Radu, Ramanujan J. 20 (2009), Lemma 4.5; Radu–Sellers, IJNT 7 (2011),
