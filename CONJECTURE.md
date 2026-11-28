@@ -1,7 +1,12 @@
 # A conjectural 3-adic limit formula for A_k(3^j m)
 
 Notation as in the README: Σ A_k(n) q^n = (f_6/(f_1 f_2 f_3))^k. This file records numerical
-observations (28 November 2026). Nothing here is proved.
+observations (28 November 2026).
+
+**Update (same day).** The qualitative form of Conjecture A (3-adic convergence of A_k(3^j m),
+uniformly in m, to t_k(m)/C_k with an explicit constant C_k) is proved in `limit.pdf`. That note has
+not been refereed or checked by anyone else. The rate of convergence, Observation B and Observation C
+remain unproved.
 
 ## Statement
 

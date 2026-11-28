@@ -16,7 +16,7 @@ where C_k = lim_a (1 − 3^(w_a − 1)) (2^(w_a) − 1) (−B_(w_a) / (2 w_a)), 
 x = q f_1^3 f_6^9/(f_2^3 f_3^9), p = 1/(1 − 8x), φ(−q) = f_1^2/f_2, W_k = φ(−q^3)^(−2k), U = U_3, κ = k/2.
 
 - (φ(−q^3)/φ(−q))^4 = p.                                   [modular function identity on Γ_0(6)]
-- U(F^k) = W_k h_1, h_1 = Q_k(x)/((1+x)(1−8x))^k, deg Q_k ≤ 4k/3 (from Prop. 2.1 of
+- U(F^k) = W_k h_1, h_1 = Q_k(x)/((1+x)(1−8x))^k, deg Q_k ≤ 4k/3 (from Prop. 2.4 of
   Yaqubi–Mirzavaziri). Since 1/(1+x) = −8p/(1−9p) and x = (p−1)/(8p): h_1 ∈ p·Q[p]·(1−9p)^(−k).
 - U(W_k h) = φ(−q)^(−2k) U(h) = W_k p^κ U(h).  So U^j(F^k) = W_k T^(j−1) h_1 with T(h) = p^κ U(h).
 

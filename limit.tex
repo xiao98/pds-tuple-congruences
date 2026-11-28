@@ -1,0 +1,457 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\EE}{\mathcal E}
+\DeclareMathOperator{\ord}{ord}
+
+\title[A 3-adic limit formula for designated summands]{A $3$-adic limit formula for $k$-tuples of partitions with designated summands}
+\author{Hao Xiao}
+\address{Universit\'e Paris-Saclay, France}
+\date{28 November 2026}
+
+\emergencystretch=1.5em
+\begin{document}
+
+\begin{abstract}
+Let $A_k(n)$ be the coefficients of $\bigl(f_6/(f_1f_2f_3)\bigr)^k$, $f_m=\prod_{j\ge1}(1-q^{mj})$.
+For $k\equiv 2\pmod 4$ we show that the sequences $m\mapsto A_k(3^jm)$ converge $3$-adically,
+uniformly in $m$, as $j\to\infty$, and we identify the limit: it is a constant multiple of
+$t_k(m)=\sum_{d\mid m,\,3\nmid d}d^{-k-1}-(2^{-k}+2)\sum_{d\mid m/2,\,3\nmid d}d^{-k-1}
++2^{1-k}\sum_{d\mid m/4,\,3\nmid d}d^{-k-1}$,
+the coefficients of a $3$-adic Eisenstein series of weight $-k$. The proof uses an explicit
+modular equation of degree $3$ on $X_0(6)$ and is elementary apart from standard facts on modular forms.
+This note has not been refereed.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+Let $f_m=\prod_{j\ge 1}(1-q^{mj})$, $F=f_6/(f_1f_2f_3)$ and $F^k=\sum_{n\ge0}A_k(n)q^n$. For $k=1$
+this is the generating function of partitions with designated summands \cite{ALL}; the numbers $A_k(n)$
+were studied in \cite{YM}.
+
+For an integer $k$ and $m\ge1$ let
+\[
+s_k(m)=\sum_{d\mid m,\ 3\nmid d}d^{-k-1}\in\Z_3,\qquad
+t_k(m)=s_k(m)-(2^{-k}+2)\,s_k(m/2)+2^{1-k}\,s_k(m/4),
+\]
+with the convention $s_k(y)=0$ if $y\notin\Z$. Note that $t_k(1)=1$ and $t_k(3m)=t_k(m)$.
+
+\begin{theorem}\label{main}
+Let $k\ge 2$ with $k\equiv 2\pmod 4$. There is a unit $C_k\in\Z_3^\times$ such that for every $N\ge1$
+there exists $j_0$ with
+\[
+C_k\,A_k(3^jm)\equiv t_k(m)\pmod{3^N}\qquad\text{for all } j\ge j_0\text{ and all } m\ge1 .
+\]
+Moreover $C_k=\lim_{a\to\infty}(1-3^{w_a-1})(2^{w_a}-1)\dfrac{-B_{w_a}}{2w_a}$, where $w_a=-k+4\cdot3^a$
+and $B_w$ is the Bernoulli number.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+Let $k\equiv2\pmod 4$, $k\ge2$. For every $N$ there is $j_0$ such that for all $j\ge j_0$ and $m\ge1$
+\[
+A_k(3^jm)\equiv A_k(3^j)\,t_k(m)\pmod{3^N},\qquad A_k(3^{j+1}m)\equiv A_k(3^jm)\pmod{3^N}.
+\]
+\end{corollary}
+
+For instance, for $k=2$ and $j$ large, $4A_2(3^jm)\equiv A_2(3^j)\bigl(4s_2(m)-9s_2(m/2)+2s_2(m/4)\bigr)$.
+Theorem~3.9 of \cite{YM} describes $A_k(3^b(3n+s))$ modulo~$3$; Theorem~\ref{main} describes
+$A_k(3^jm)$ modulo arbitrary powers of $3$ for $j$ large. Numerical data, including the observed
+rate of convergence, are given in Section~\ref{sec:num}.
+
+\section{Preliminaries}
+
+Throughout $q=e^{2\pi i\tau}$, $\eta(\tau)=q^{1/24}f_1$, $\varphi(-q)=f_1^2/f_2=\sum_{n\in\Z}(-1)^nq^{n^2}$,
+and $U$ is the operator $U\bigl(\sum a(n)q^n\bigr)=\sum a(3n)q^n$. For a modular function $f$ on
+$\Gamma_0(6)$, $Uf=\frac13\sum_{i=0}^2f\bigl(\frac{\tau+i}3\bigr)$ is again a modular function on
+$\Gamma_0(6)$.
+
+The curve $X_0(6)$ has genus $0$ and four cusps, represented by $\infty,0,\frac12,\frac13$. We use
+the standard formula for the order of an eta quotient $\prod_{\delta\mid 6}\eta(\delta\tau)^{r_\delta}$ at
+the cusp $c/d$ of $X_0(6)$ ($d\mid 6$), namely
+$\frac{1}{4d}\sum_{\delta\mid 6}\gcd(d,\delta)^2r_\delta/\delta$, and Newman's criterion for such a
+quotient to be invariant under $\Gamma_0(6)$.
+
+\begin{lemma}\label{valence}
+Let $f$ be a modular function on $\Gamma_0(6)$, holomorphic on the upper half-plane, with at most $D$
+poles on $X_0(6)$ counted with multiplicity. If $f=O(q^{D+1})$, then $f=0$.
+\end{lemma}
+
+\begin{proof}
+A non-zero function on a compact Riemann surface has as many zeros as poles.
+\end{proof}
+
+Put
+\[
+x=q\,\frac{f_1^3f_6^9}{f_2^3f_3^9}=\frac{\eta(\tau)^3\eta(6\tau)^9}{\eta(2\tau)^3\eta(3\tau)^9},\qquad
+p=\frac1{1-8x}=1+8q+\cdots\in\Z[[q]].
+\]
+
+\begin{lemma}\label{ids}
+\begin{enumerate}
+\item $x$ is a modular function on $\Gamma_0(6)$, and
+\[
+1-8x=\frac{\eta(\tau)^8\eta(6\tau)^4}{\eta(2\tau)^4\eta(3\tau)^8}=\Bigl(\frac{\varphi(-q)}{\varphi(-q^3)}\Bigr)^4,
+\qquad
+1+x=\frac{\eta(2\tau)^5\eta(6\tau)}{\eta(\tau)\eta(3\tau)^5}.
+\]
+\item $p$ is an isomorphism $X_0(6)\to\mathbb P^1$ with $p(\infty)=1$, $p(\tfrac13)=0$, $p(0)=\infty$,
+$p(\tfrac12)=\tfrac19$. Consequently a modular function on $\Gamma_0(6)$ with rational $q$-expansion which
+is holomorphic on the upper half-plane and at the cusps $\infty$ and $\frac13$ lies in
+$\Q[p,(1-9p)^{-1}]$.
+\item With $U_n:=U(p^n)$ we have
+\begin{align*}
+U_1&=27p^3-36p^2+10p,\\
+U_2&=2187p^6-5832p^5+5508p^4-2160p^3+306p^2-8p,\\
+U_3&=177147p^9-708588p^8+1141614p^7-944784p^6+423549p^5\\
+&\quad-99144p^4+10566p^3-360p^2+p .
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The three eta quotients satisfy Newman's criterion for $\Gamma_0(6)$. The quotient for $1-8x$ has
+order $1$ at the cusp $0$, order $-1$ at $\frac13$ and order $0$ at $\infty,\frac12$; the quotient for
+$1+x$ has order $1$ at $\frac12$, $-1$ at $\frac13$ and $0$ at $\infty,0$; and $x$ has its only pole at
+$\frac13$, which is simple. So each of the two differences has at most one pole, and by
+Lemma~\ref{valence} it suffices to compare $q$-expansions up to $q^2$.
+
+(2) By (1), $1/p=1-8x$ has a simple zero at the cusp $0$ and no other zero, so $p$ has degree~$1$,
+$p(0)=\infty$ and $p(\frac13)=0$; $p(\infty)=1$ since $x(\infty)=0$; and $1+x=(9p-1)/(8p)$ vanishes at
+$\frac12$. A function as in the statement has poles at most at $p=\infty$ and $p=\frac19$.
+
+(3) $U_n$ is $\frac13$ times the trace of $p(\tau/3)^n$ from the modular curve of
+$\Gamma_0(6)\cap\Gamma^0(3)$ to $X_0(6)$. The function $p(\tau/3)^n$ has $3n$ poles there, so $U_n$ has
+at most $3n$ poles, and $U_n$ minus the stated polynomial has at most $6n\le 18$ poles. The
+$q$-expansions agree up to $q^{80}$ (see Section~\ref{sec:num}).
+\end{proof}
+
+\section{Reduction to an operator on $\Z_3\langle p\rangle$}
+
+Let $k=2\kappa$ be even and $W_k=\varphi(-q^3)^{-2k}=(f_6/f_3^2)^{2k}\in1+q^3\Z[[q^3]]$.
+
+\begin{proposition}\label{red}
+\begin{enumerate}
+\item $U(F^k)=W_k\,h_1$, where
+\[
+h_1=\frac{Q_k(x)}{\bigl((1+x)(1-8x)\bigr)^k}\in\Z_3[p]\cdot(1-9p)^{-k},
+\]
+$Q_k(x)=\sum_i\bigl([u^{3i}]P(u)^k\bigr)x^i$ and $P(u)=1+u+3u^2-2u^3+4u^4$.
+\item For every $n\ge0$, $U(W_k\,p^n)=W_k\,p^{\kappa}\,U_n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By the classical $3$-dissection of $f_1f_2$ (see \cite[Proposition~2.4]{YM}), with
+$u=q\,f_3f_{18}^3/(f_6f_9^3)$,
+\[
+F=\frac{f_{18}^2}{f_9^4}\cdot\frac{P(u)}{(1+u^3)(1-8u^3)} .
+\]
+Here $u^i\in q^i\Z[[q^3]]$, and $f_{18}^2/f_9^4$ and $u^3$ are series in $q^3$ which become
+$f_6^2/f_3^4=\varphi(-q^3)^{-2}$ and $x$ when $q^3$ is replaced by $q$. Applying $U$ to $F^k$ keeps the
+terms $u^{3i}$ of $P(u)^k$ and gives the formula. Since $\deg Q_k\le 4k/3$, $x=(p-1)/(8p)$,
+$1/(1-8x)=p$ and $1/(1+x)=-8p/(1-9p)$, we get $h_1\in\Z_3[p]\cdot(1-9p)^{-k}$.
+
+(2) $W_k$ is a series in $q^3$, so $U(W_kp^n)=\varphi(-q)^{-2k}U_n$, and
+$\varphi(-q)^{-2k}=W_k\,(\varphi(-q^3)/\varphi(-q))^{2k}=W_k\,p^{\kappa}$ by Lemma~\ref{ids}(1).
+\end{proof}
+
+Let $A=\Z_3\langle p\rangle$ be the ring of series $\sum_{n\ge0}b_np^n$ with $b_n\in\Z_3$, $b_n\to0$.
+Substituting the $q$-expansion of $p$ gives a ring homomorphism $\iota\colon A\to\Z_3[[q]]$.
+
+\begin{lemma}\label{qexp}
+For $h\in A$ and $N\ge0$: $\iota(h)\in3^N\Z_3[[q]]$ if and only if $h\in3^NA$. In particular $\iota$
+is injective.
+\end{lemma}
+
+\begin{proof}
+By induction it suffices to show that $h\notin3A$ implies $\iota(h)\not\equiv0\pmod 3$. The reduction
+of $h$ is a non-zero polynomial $\bar h\in\F_3[p]$, and $\iota(h)\bmod 3=\bar h(\bar p)$ with
+$\bar p=1-q+\cdots\in\F_3[[q]]$ non-constant, hence transcendental over $\F_3$.
+\end{proof}
+
+Since $(1-9p)^{-1}=\sum9^np^n\in A$, we have $\Q[p,(1-9p)^{-1}]\subset A\otimes\Q$. We shall see in
+Lemma~\ref{val} that $U_n\in\Z[p]$, so that
+\[
+T\Bigl(\sum b_np^n\Bigr)=\sum b_n\,p^{\kappa}U_n
+\]
+defines a continuous $\Z_3$-linear map $T\colon A\to A$. By Proposition~\ref{red}(2) and continuity,
+\begin{equation}\label{comm}
+U\bigl(W_k\,\iota(h)\bigr)=W_k\,\iota(Th)\qquad(h\in A\otimes\Q),
+\end{equation}
+and therefore, by Proposition~\ref{red}(1),
+\begin{equation}\label{iter}
+U^j(F^k)=W_k\,\iota\bigl(T^{j-1}h_1\bigr)\qquad(j\ge1).
+\end{equation}
+
+\section{The modular equation}
+
+\begin{lemma}\label{val}
+Put $U_0=1$. For $n\ge3$,
+\begin{equation}\label{rec}
+U_n=(81p^3-108p^2+30p)\,U_{n-1}+(9p^2-12p)\,U_{n-2}+p\,U_{n-3}.
+\end{equation}
+Write $U_n=\sum_mc(m,n)p^m$. Then for all $n\ge0$:
+\begin{enumerate}
+\item $c(m,n)\in\Z$, and $c(m,n)=0$ unless $\lceil n/3\rceil\le m\le3n$;
+\item $U_n\equiv p^{\lceil n/3\rceil}\pmod 3$;
+\item $v_3(c(m,n))\ge\theta(m,n):=\bigl\lfloor(3m-n-1)/2\bigr\rfloor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The functions $u_i=p((\tau+i)/3)$, $i=0,1,2$, are the roots of $u^3-e_1u^2+e_2u-e_3$, and their power
+sums are $3U_n$. Newton's identities and Lemma~\ref{ids}(3) give
+$e_1=3U_1=81p^3-108p^2+30p$, $e_2=(e_1\cdot3U_1-3U_2)/2=-9p^2+12p$ and
+$e_3=(e_2\cdot3U_1-e_1\cdot3U_2+3U_3)/3=p$, and then \eqref{rec} for $n\ge3$.
+
+(1) and (2) hold for $n\le2$ by inspection and follow for $n\ge3$ from \eqref{rec}; for (2) note
+that \eqref{rec} gives $U_n\equiv pU_{n-3}\pmod 3$.
+
+(3) holds for $n\le 2$ by inspection (for $n=0$, $\theta(0,0)=-1$). For $n\ge3$, \eqref{rec} expresses
+$c(m,n)$ as
+\begin{multline*}
+81c(m-3,n-1)-108c(m-2,n-1)+30c(m-1,n-1)\\
++9c(m-2,n-2)-12c(m-1,n-2)+c(m-1,n-3),
+\end{multline*}
+and the six terms have valuations at least
+$4+\theta(m-3,n-1)$, $3+\theta(m-2,n-1)$, $1+\theta(m-1,n-1)$, $2+\theta(m-2,n-2)$,
+$1+\theta(m-1,n-2)$, $\theta(m-1,n-3)$, which equal
+$\theta(m,n)$, $\lfloor(3m-n)/2\rfloor$, $\theta(m,n)$, $\theta(m,n)$, $\lfloor(3m-n)/2\rfloor$,
+$\theta(m,n)$ respectively.
+\end{proof}
+
+\section{The unit part of $T$}
+
+By Lemma~\ref{val}(2), $T$ acts on $A/3A=\F_3[p]$ by $p^n\mapsto p^{\phi(n)}$,
+$\phi(n)=\lceil n/3\rceil+\kappa$.
+
+\begin{lemma}\label{phi}
+If $\kappa$ is odd, then $\phi$ has exactly one fixed point, $n_0=(3\kappa+1)/2$; moreover
+$n_0\le\phi(n)<n$ for $n>n_0$ and $n<\phi(n)\le n_0$ for $n<n_0$. If $\kappa$ is even, $\phi$ has exactly
+two fixed points.
+\end{lemma}
+
+\begin{proof}
+Let $g(n)=n-\lceil n/3\rceil$, so that $\phi(n)=n$ iff $g(n)=\kappa$. We have $g(3i)=g(3i+1)=2i$ and
+$g(3i+2)=2i+1$; thus $g$ is non-decreasing, takes each odd value once and each even value twice. For
+$\kappa$ odd and $n>n_0$ we get $g(n)>\kappa$, i.e.\ $\phi(n)<n$, and $\phi(n)\ge\phi(n_0)=n_0$ because
+$\phi$ is non-decreasing; similarly for $n<n_0$.
+\end{proof}
+
+\begin{proposition}\label{unit}
+Let $\kappa$ be odd. There are $v\in A$, $v\notin3A$, and $\lambda\in\Z_3^\times$ with $Tv=\lambda v$ such
+that:
+\begin{enumerate}
+\item for every $h\in A$ and $N\ge1$ there are $j_0$ and $c\in\Z/3^N$ with
+$T^jh\equiv\lambda^{j-j_0}c\,v\pmod{3^NA}$ for all $j\ge j_0$;
+\item if $h\in A$ and $Th\equiv h\pmod{3^NA}$, then $h\equiv c\,v\pmod{3^NA}$ for some $c\in\Z/3^N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix $N$ and an integer $d\ge(3\kappa+2N)/2$. By Lemma~\ref{val}(3), $c(m,n)\equiv0\pmod{3^N}$ unless
+$m\le(n+2N)/3$, so modulo $3^N$ the polynomial $T(p^n)=p^\kappa U_n$ has degree at most
+$\kappa+(n+2N)/3$. This is $\le d$ if $n\le d$, and $<n$ if $n>d$. Hence the module $M=M_{N,d}$ of
+polynomials of degree $\le d$ in $A/3^NA=(\Z/3^N)[p]$ is stable under $T$, and every element of
+$A/3^NA$ is mapped into $M$ by a power of $T$.
+
+$M$ is a finite module, so $M=M^{u}\oplus M^{n}$ with $M^u=\bigcap_rT^rM$, on which $T$ is bijective,
+and $M^n=\bigcup_r\ker T^r$ (Fitting's lemma). Both summands are free over $\Z/3^N$, and their
+reductions modulo $3$ form the corresponding decomposition of $M/3M=\F_3[p]_{\le d}$. There $T$ is
+$p^n\mapsto p^{\phi(n)}$, and by Lemma~\ref{phi} the intersection of the images of its powers is
+$\F_3\,p^{n_0}$ (note $n_0\le d$). So $M^u$ is free of rank one, $T$ acts on it by a unit, and
+$M^u$ does not depend on $d$. A $T$-fixed element of $M$ has zero component in $M^n$, which proves the
+analogue of (2) modulo $3^N$, and for every $h$ the element $T^jh$ lies in $M^u$ for $j$ large, which
+proves the analogue of (1).
+
+The reduction maps $A/3^{N+1}A\to A/3^NA$ commute with $T$ and map $M^u$ onto $M^u$. Choosing compatible
+generators gives $v\in A=\varprojlim A/3^NA$ and $\lambda\in\Z_3^\times$.
+\end{proof}
+
+\section{An Eisenstein series in the unit part}
+
+For even $w\ge4$ let $G_w=-\frac{B_w}{2w}+\sum_{n\ge1}\sigma_{w-1}(n)q^n$, a modular form of weight $w$ on
+$\mathrm{SL}_2(\Z)$, and put
+\[
+\EE_w(\tau)=G_w(\tau)-(2^w+2)\,G_w(2\tau)+2^{w+1}G_w(4\tau),\qquad
+\EE_w^*(\tau)=\EE_w(\tau)-3^{w-1}\EE_w(3\tau).
+\]
+For $m\ge1$ the coefficient of $q^m$ in $\EE^*_w$ is
+$t^*_w(m)=\sigma^*_{w-1}(m)-(2^w+2)\sigma^*_{w-1}(m/2)+2^{w+1}\sigma^*_{w-1}(m/4)$ with
+$\sigma^*_{w-1}(m)=\sum_{d\mid m,3\nmid d}d^{w-1}$, and its constant term is
+$c^*_w=(1-3^{w-1})(2^w-1)\frac{-B_w}{2w}$. In particular $U\EE^*_w=\EE^*_w$.
+
+\begin{lemma}\label{eis}
+Let $w\ge4$, $w\equiv2\pmod4$. Then $\EE_w/\varphi(-q)^{2w}$ is invariant under $\Gamma_0(2)$.
+\end{lemma}
+
+\begin{proof}
+Both $\EE_w$ and $\varphi(-q)^{2w}$ are modular forms of weight $w$ on $\Gamma_0(4)$ with trivial
+character (for the second, $\varphi(-q)=\theta(\tau+\frac12)$ with $\theta=\sum q^{n^2}$, and translation
+by $\frac12$ normalises $\Gamma_0(4)$). The group $\Gamma_0(2)$ is generated by $\Gamma_0(4)$ and
+$\gamma=\bigl(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\bigr)$, and
+$\gamma=W_4\bigl(\begin{smallmatrix}1&-1/2\\0&1\end{smallmatrix}\bigr)W_4^{-1}$ with
+$W_4=\bigl(\begin{smallmatrix}0&-1\\4&0\end{smallmatrix}\bigr)$. Hence a form $f$ of weight $w$ on
+$\Gamma_0(4)$ satisfies $f|\gamma=-f$ if and only if the $q$-expansion of $f|W_4$ is supported on odd
+exponents. We check this for both forms.
+
+From $G_w(-1/z)=z^wG_w(z)$ one gets $G_w(d\tau)|W_4=2^wd^{-w}G_w(4\tau/d)$ for $d\mid4$, so
+\[
+2^{-w}\,\EE_w|W_4=G_w(4\tau)-(1+2^{1-w})G_w(2\tau)+2^{1-w}G_w(\tau).
+\]
+Its constant term vanishes, and its coefficient at $q^{2m}$ is
+$\sigma_{w-1}(m/2)-(1+2^{1-w})\sigma_{w-1}(m)+2^{1-w}\sigma_{w-1}(2m)=0$, because
+$\sigma_{w-1}(2m)=(1+2^{w-1})\sigma_{w-1}(m)-2^{w-1}\sigma_{w-1}(m/2)$.
+
+From $\eta(-1/z)=\sqrt{z/i}\,\eta(z)$ and $\varphi(-q)^4=\eta(\tau)^8/\eta(2\tau)^4$ one gets
+\[
+\varphi(-q)^4|W_4=-16\,\eta(4\tau)^8/\eta(2\tau)^4=-16\,q\,f_4^8/f_2^4,
+\]
+which is $q$ times a series in $q^2$. Since $w/2$ is odd, $\varphi(-q)^{2w}|W_4$ is supported on odd exponents.
+\end{proof}
+
+Let $b=f_1^3/f_3=\eta(\tau)^3/\eta(3\tau)$; then $b\equiv1\pmod 3$. From now on $k\ge2$,
+$k\equiv2\pmod4$, and for $a\ge1$
+\[
+w=w_a=-k+4\cdot3^a,\qquad H_a=\frac{\EE^*_{w}\,\varphi(-q^3)^{2k}}{b^{\,w+k}} .
+\]
+We assume $a$ large enough that $w_a\ge4$. Note that $w_a\equiv2\pmod 4$ and $12\mid w_a+k$.
+
+\begin{proposition}\label{Ha}
+\begin{enumerate}
+\item $H_a\in\Q[p,(1-9p)^{-1}]$.
+\item $c^*_{w_a}\in\Z_3^\times$; hence $W_k\,\iota(H_a)=\EE^*_{w_a}/b^{\,w_a+k}\in\Z_3[[q]]$ and $H_a\in A$.
+\item $W_k\,\iota(H_a)\equiv c^*_{w_a}+\sum_{m\ge1}t_k(m)q^m\pmod{3^{a+1}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Lemma~\ref{eis}, $\EE_w(\tau)/\varphi(-q)^{2w}$ and $\EE_w(3\tau)/\varphi(-q^3)^{2w}$ are invariant
+under $\Gamma_0(6)$, and so is $(\varphi(-q)/\varphi(-q^3))^{2w}=p^{-w/2}$ by Lemma~\ref{ids}
+($w/2$ is an integer). Hence $\EE^*_w/\varphi(-q^3)^{2w}$ is invariant under $\Gamma_0(6)$. Further,
+\[
+\frac{\varphi(-q^3)^{2(w+k)}}{b^{\,w+k}}=\Bigl(\frac{\eta(3\tau)^5}{\eta(\tau)^3\eta(6\tau)^2}\Bigr)^{w+k}
+\]
+satisfies Newman's criterion for $\Gamma_0(6)$ because $12\mid w+k$. So $H_a$ is a modular function on
+$\Gamma_0(6)$. Its numerator $\EE^*_w\varphi(-q^3)^{2k}$ is a holomorphic modular form, and $b$ has no
+zeros in the upper half-plane and order $0$ at the cusps $\infty$ and $\frac13$. Now apply
+Lemma~\ref{ids}(2).
+
+(2) By the von Staudt--Clausen theorem $v_3(B_w)=-1$ for even $w$, and
+$v_3(2^w-1)=v_3(4^{w/2}-1)=1+v_3(w)$. Hence $v_3(c^*_w)=0$. The coefficients $t^*_w(m)$ are integers
+and $b\in1+q\Z[[q]]$, so $\EE^*_w/b^{w+k}\in\Z_3[[q]]$; as $W_k\in1+q\Z[[q]]$, also
+$\iota(H_a)\in\Z_3[[q]]$, and $H_a\in A$ by (1) and Lemma~\ref{qexp}.
+
+(3) For $3\nmid d$ we have $d^{w-1}=d^{-k-1}d^{4\cdot3^a}\equiv d^{-k-1}\pmod{3^{a+1}}$, and likewise
+$2^w\equiv2^{-k}$; so $t^*_w(m)\equiv t_k(m)\pmod{3^{a+1}}$ for all $m$. Finally $b\equiv1\pmod3$
+gives $b^{4\cdot3^a}\equiv1\pmod{3^{a+1}}$.
+\end{proof}
+
+\begin{proposition}\label{fixed}
+In Proposition~\ref{unit} we have $\lambda=1$, the limit $C_k=\lim_{a\to\infty}c^*_{w_a}$ exists in
+$\Z_3^\times$, and $v$ can be normalised so that
+\[
+W_k\,\iota(v)=C_k+\sum_{m\ge1}t_k(m)\,q^m .
+\]
+\end{proposition}
+
+\begin{proof}
+Since $U\EE^*_w=\EE^*_w$, Proposition~\ref{Ha}(3) and \eqref{comm} give
+$W_k\iota(TH_a)=U(W_k\iota(H_a))\equiv W_k\iota(H_a)\pmod{3^{a+1}}$, so $TH_a\equiv H_a\pmod{3^{a+1}A}$
+by Lemma~\ref{qexp}. By Proposition~\ref{unit}(2), $H_a\equiv c_av\pmod{3^{a+1}A}$. The coefficient of
+$q$ in $W_k\iota(H_a)$ is $\equiv t_k(1)=1$, so $c_a$ is a unit, and the coefficient of $q$ in
+$W_k\iota(v)$ is a unit; we normalise $v$ so that it equals $1$. Then $c_a\equiv1$, that is
+\[
+W_k\,\iota(v)\equiv c^*_{w_a}+\sum_{m\ge1}t_k(m)q^m\pmod{3^{a+1}}\qquad\text{for all large }a .
+\]
+Hence $c^*_{w_a}$ converges to the constant term $C_k$ of $W_k\iota(v)$, which is a unit by
+Proposition~\ref{Ha}(2), and $W_k\iota(v)$ is as stated. Since $t_k(3m)=t_k(m)$, this series is fixed
+by $U$, so $Tv=v$ by \eqref{comm} and Lemma~\ref{qexp}; thus $\lambda=1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main} and Corollary~\ref{cor}}
+
+Let $\kappa=k/2$, which is odd. By Proposition~\ref{red}(1), $h_1\in A$. Fix $N$. By
+Propositions~\ref{unit}(1) and~\ref{fixed} there are $j_0$ and $c\in\Z/3^N$ with
+$T^{j-1}h_1\equiv c\,v\pmod{3^NA}$ for all $j\ge j_0$, and then, by \eqref{iter},
+\[
+\sum_{n\ge0}A_k(3^jn)q^n=U^j(F^k)\equiv c\Bigl(C_k+\sum_{m\ge1}t_k(m)q^m\Bigr)\pmod{3^N}.
+\]
+Comparing constant terms gives $1=A_k(0)\equiv c\,C_k$, so $c\equiv C_k^{-1}$ and
+$C_kA_k(3^jm)\equiv t_k(m)\pmod{3^N}$ for all $m\ge1$. This proves Theorem~\ref{main}; the formula for
+$C_k$ is part of Proposition~\ref{fixed}. Corollary~\ref{cor} follows by taking $m=1$ and using
+$t_k(3m)=t_k(m)$. \qed
+
+\section{Remarks and numerical data}\label{sec:num}
+
+\begin{remark}[Rate of convergence]
+The proof gives no explicit $j_0(N)$. Computations with $A_k(n)$ modulo $3^{16}$ for $n\le120000$
+give the following largest exponents $e$ such that $A_k(3^jm)\equiv A_k(3^j)t_k(m)\pmod{3^e}$ for all
+$m\le120000/3^j$:
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$j$ & 1&2&3&4&5&6&7\\\hline
+$k=2$ &2&4&4&6&6&8&8\\
+$k=6$ &0&1&2&3&4&5&6\\
+$k=10$&0&1&2&3&4&5&6\\
+$k=14$&0&3&5&5&7&7&9\\
+$k=18$&0&0&1&2&3&4&5\\
+$k=22$&0&0&1&2&3&4&5
+\end{tabular}
+\end{center}
+This suggests that one can take $j_0(N)=N+c_k$; for $k=2$ the data suggest
+$4A_2(3^jm)\equiv A_2(3^j)\bigl(4s_2(m)-9s_2(m/2)+2s_2(m/4)\bigr)\pmod{3^{2\lfloor j/2\rfloor+2}}$ for
+all $j\ge1$. I have not proved these statements.
+\end{remark}
+
+\begin{remark}[The constant]
+As a test of Theorem~\ref{main}, $c^*_{w_5}A_k(3^j)\equiv1\pmod{3^6}$ was verified for $k=2,14$
+($j=8,9,10$) and for $k=6,10$ ($j=9,10$).
+\end{remark}
+
+\begin{remark}[Other $k$]
+For $k\equiv0\pmod 4$ Lemma~\ref{phi} gives two fixed points, the unit part of $T$ has rank~$2$, and
+numerically $A_k(3^jm)$ approaches a combination $\alpha_ks_k(m)+\beta_ks_k(m/2)$ whose ratio
+$\beta_k/\alpha_k$ depends on $k$ in a way I have not determined. For odd $k$ no convergence of
+$A_k(3^jm)$ is observed. Neither case is treated here.
+\end{remark}
+
+\begin{remark}[Interpretation]
+By \cite[Proposition~3.5]{YM}, $F\equiv\varphi(-q)^{-2}\pmod 3$. For $w\equiv2\pmod 4$ the form $\EE_w$ is
+the unique combination of $G_w(\tau),G_w(2\tau),G_w(4\tau)$, up to a scalar, that transforms like
+$\varphi(-q)^{2w}$ (for $w=2$ the corresponding coefficients are $(-1)^{m+1}r_4(m)/8$, $r_4$ counting
+representations as sums of four squares). Theorem~\ref{main} says that $A_k(3^jm)$ converges to the
+$3$-adic continuation of these Eisenstein coefficients to the weight $w=-k$, with the Euler factor at $3$
+removed.
+\end{remark}
+
+\begin{remark}[Verification and status]
+The identities of Lemma~\ref{ids} and the $3$-dissection used in Proposition~\ref{red} were checked
+by exact computation to at least $q^{80}$; Lemma~\ref{val}(2),(3) were checked for $n\le40$,
+Proposition~\ref{Ha}(1) for $(k,w)=(2,10)$ and $(6,6)$, and Lemma~\ref{eis} for $w=6$. The code is at
+\url{https://github.com/xiao98/pds-tuple-congruences} (directory \texttt{proof}). This note has not
+been checked by anyone else. The computations and the text were produced with AI assistance (Claude).
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{ALL} G.~E.~Andrews, R.~P.~Lewis and J.~Lovejoy, Partitions with designated summands,
+\emph{Acta Arith.} \textbf{105} (2002), 51--66.
+\bibitem{YM} D.~Yaqubi and M.~Mirzavaziri, Partitions with designated summands: $k$-tuples and
+their congruences, arXiv:2611.05623v1, 2026.
+\end{thebibliography}
+
+\end{document}

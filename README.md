@@ -14,8 +14,9 @@ Status: computer-assisted (Radu's algorithm). Not formalised, not refereed.
 
 Write-up: `note.pdf`, archived at Zenodo, DOI [10.5281/zenodo.24621558](https://doi.org/10.5281/zenodo.24621558).
 
-See also `CONJECTURE.md`: a conjectural explicit 3-adic limit formula for A_k(3^j m), k = 2 (mod 4),
-with numerical evidence (not proved).
+See also `limit.pdf`: a 3-adic limit formula for A_k(3^j m), k = 2 (mod 4) — the limit is an explicit
+3-adic Eisenstein series of weight -k. Proof in `limit.tex` (not refereed), checks in `proof/`,
+numerical data and open points in `CONJECTURE.md`.
 
 ## Method
 

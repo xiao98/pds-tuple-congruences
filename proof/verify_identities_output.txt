@@ -1,0 +1,6 @@
+I1: True
+I2: True
+I3 n=1: True (checked to q^80)
+I3 n=2: True (checked to q^80)
+I3 n=3: True (checked to q^80)
+I4: True
