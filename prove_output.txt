@@ -1,0 +1,6 @@
+Conj 6.3: A_6(12n+10) mod 3^5: N=6 r'=[120, 0, 0, 0] P=[10] nu=289/6 floor=48 min(p+p*)=0 | checked n<= 48: {10: True} | min 3-adic valuation on t in range: 5
+Conj 6.4(a): A_3(12n+7) mod 3^4: N=12 r'=[60, 0, 0, 0, 0, 0] P=[7] nu=611/12 floor=50 min(p+p*)=0 | checked n<= 50: {7: True} | min 3-adic valuation on t in range: 4
+Conj 6.4(a): A_3(12n+11) mod 3^4: N=12 r'=[60, 0, 0, 0, 0, 0] P=[11] nu=607/12 floor=50 min(p+p*)=0 | checked n<= 50: {11: True} | min 3-adic valuation on t in range: 4
+Conj 6.4(b): A_4(6n+5) mod 3^3: N=6 r'=[40, 0, 0, 0] P=[5] nu=27/2 floor=13 min(p+p*)=0 | checked n<= 13: {5: True} | min 3-adic valuation on t in range: 3
+Conj 6.4(b): A_7(12n+11) mod 3^3: N=12 r'=[140, 0, 0, 0, 0, 0] P=[11] nu=477/4 floor=119 min(p+p*)=0 | checked n<= 119: {11: True} | min 3-adic valuation on t in range: 3
+Conj 6.4(c): A_8(18n+15) mod 3^5: N=6 r'=[240, 0, 0, 0] P=[15] nu=607/6 floor=101 min(p+p*)=0 | checked n<= 101: {15: True} | min 3-adic valuation on t in range: 5
