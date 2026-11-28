@@ -6,3 +6,4 @@ LETTER_plain.txt
 *.out
 arxiv_submission/
 zenodo_upload/
+LETTER_followup.txt
