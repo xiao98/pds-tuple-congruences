@@ -16,7 +16,8 @@ Write-up: `note.pdf`, archived at Zenodo, DOI [10.5281/zenodo.24621558](https://
 
 See also `limit.pdf`: a 3-adic limit formula for A_k(3^j m), k = 2 (mod 4) — the limit is an explicit
 3-adic Eisenstein series of weight -k. Proof in `limit.tex` (not refereed), checks in `proof/`,
-numerical data and open points in `CONJECTURE.md`.
+numerical data and open points in `CONJECTURE.md`. Archived at Zenodo, DOI
+[10.5281/zenodo.24624115](https://doi.org/10.5281/zenodo.24624115).
 
 ## Method
 
