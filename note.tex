@@ -1,0 +1,194 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Two conjectures on $k$-tuples of partitions with designated summands]{A proof of two conjectures of Yaqubi and Mirzavaziri on $k$-tuples of partitions with designated summands}
+\author{Hao Xiao}
+\address{Universit\'e Paris-Saclay, France}
+\date{28 November 2026}
+
+\emergencystretch=1.5em
+\begin{document}
+
+\begin{abstract}
+Let $A_k(n)$ be defined by $\sum_{n\ge 0}A_k(n)q^n=\bigl(f_6/(f_1f_2f_3)\bigr)^k$, where
+$f_m=\prod_{j\ge1}(1-q^{mj})$. Using Radu's algorithm we prove the six congruences modulo
+powers of $3$ stated as Conjectures~6.3 and~6.4 in \cite{YM}. The proof is
+computer-assisted; the code is public.
+\end{abstract}
+
+\maketitle
+
+\section{Result}
+
+Throughout, $f_m=\prod_{j\ge 1}(1-q^{mj})$ and, following \cite{YM},
+\[
+\sum_{n\ge 0}A_k(n)\,q^n=\Bigl(\frac{f_6}{f_1f_2f_3}\Bigr)^{k}.
+\]
+
+\begin{theorem}\label{main}
+For all $n\ge 0$:
+\begin{enumerate}
+\item $A_6(12n+10)\equiv 0\pmod{3^5}$, and the exponent $5$ cannot be increased;
+\item $A_3(12n+7)\equiv A_3(12n+11)\equiv 0\pmod{3^4}$;
+\item $A_4(6n+5)\equiv 0\pmod{3^3}$ and $A_7(12n+11)\equiv 0\pmod{3^3}$;
+\item $A_8(18n+15)\equiv 0\pmod{3^5}$.
+\end{enumerate}
+\end{theorem}
+
+Item (1) is Conjecture~6.3 of \cite{YM}, and items (2), (3), (4) are parts (a), (b), (c) of
+Conjecture~6.4 of \cite{YM}. Conjectures~6.1 and~6.2 of \cite{YM} are not considered here.
+
+\section{Radu's lemma}
+
+We recall the criterion of Radu \cite[Lemma~4.5]{Radu}, in the form given by Radu and Sellers
+\cite[Lemma~2.4]{RS}. We use the statement as it is reproduced in \cite{W1} and \cite{W2}.
+
+For a positive integer $M$ let $R(M)$ be the set of integer sequences $r=(r_\delta)_{\delta\mid M}$
+indexed by the positive divisors of $M$, and define $c_r(n)$ by
+$\sum_{n\ge0}c_r(n)q^n=\prod_{\delta\mid M}f_\delta^{\,r_\delta}$.
+For $m\ge 1$ put $\kappa=\gcd(m^2-1,24)$, and let $\mathbb S_{24m}$ be the set of invertible
+squares modulo $24m$. For $t\in\{0,\dots,m-1\}$ let
+\[
+P_{m,r}(t)=\Bigl\{\,t'\in\{0,\dots,m-1\}:\ t'\equiv ts+\frac{s-1}{24}\sum_{\delta\mid M}\delta r_\delta \!\!\pmod m,
+\ [s]_{24m}\in\mathbb S_{24m}\Bigr\}.
+\]
+
+\begin{definition}
+Let $m,M,N$ be positive integers, $r\in R(M)$, $t\in\{0,\dots,m-1\}$, and write
+$\prod_{\delta\mid M}\delta^{|r_\delta|}=2^{s}j$ with $j$ odd. Then $(m,M,N,r,t)\in\Delta^{*}$ if
+\begin{enumerate}
+\item every prime dividing $m$ divides $N$;
+\item $\delta\mid mN$ for every $\delta\mid M$ with $r_\delta\neq 0$;
+\item $\kappa N\sum_{\delta\mid M}r_\delta\,mN/\delta\equiv 0\pmod{24}$;
+\item $\kappa N\sum_{\delta\mid M}r_\delta\equiv 0\pmod 8$;
+\item $\dfrac{24m}{\gcd\bigl(-24\kappa t-\kappa\sum_{\delta\mid M}\delta r_\delta,\;24m\bigr)}$ divides $N$;
+\item if $2\mid m$, then either ($4\mid\kappa N$ and $8\mid sN$) or ($2\mid s$ and $8\mid(1-j)N$).
+\end{enumerate}
+\end{definition}
+
+For $\gamma=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)\in\Gamma=\mathrm{SL}_2(\mathbb Z)$,
+$r\in R(M)$ and $r'\in R(N)$ set
+\[
+p_{m,r}(\gamma)=\min_{\lambda\in\{0,\dots,m-1\}}\frac1{24}\sum_{\delta\mid M}r_\delta\,
+\frac{\gcd\bigl(\delta(a+\kappa\lambda c),\,mc\bigr)^2}{\delta m},
+\qquad
+p^{*}_{r'}(\gamma)=\frac1{24}\sum_{\delta\mid N}r'_\delta\,\frac{\gcd(\delta,c)^2}{\delta}.
+\]
+
+\begin{lemma}[Radu; Radu--Sellers]\label{radu}
+Let $u$ be a positive integer, $(m,M,N,r,t)\in\Delta^{*}$ and $r'\in R(N)$. Let
+$\{\gamma_1,\dots,\gamma_n\}\subset\Gamma$ be a complete set of representatives of the double cosets
+$\Gamma_0(N)\backslash\Gamma/\Gamma_\infty$. Assume that
+$p_{m,r}(\gamma_i)+p^{*}_{r'}(\gamma_i)\ge 0$ for all $i$. Let $t_{\min}=\min P_{m,r}(t)$ and
+\[
+\nu=\frac1{24}\Bigl(\Bigl(\sum_{\delta\mid M}r_\delta+\sum_{\delta\mid N}r'_\delta\Bigr)[\Gamma:\Gamma_0(N)]
+-\sum_{\delta\mid N}\delta r'_\delta\Bigr)-\frac1{24m}\sum_{\delta\mid M}\delta r_\delta-\frac{t_{\min}}m .
+\]
+If $c_r(mn+t')\equiv 0\pmod u$ for all $t'\in P_{m,r}(t)$ and all $0\le n\le\lfloor\nu\rfloor$, then
+$c_r(mn+t')\equiv 0\pmod u$ for all $t'\in P_{m,r}(t)$ and all $n\ge 0$.
+\end{lemma}
+
+When $N$ or $N/2$ is squarefree, the matrices
+$\gamma_\delta=\bigl(\begin{smallmatrix}1&0\\ \delta&1\end{smallmatrix}\bigr)$, $\delta\mid N$,
+form a complete set of representatives of $\Gamma_0(N)\backslash\Gamma/\Gamma_\infty$; this is
+the case for $N=6$ and $N=12$ used below.
+
+\section{Proof of Theorem~\ref{main}}
+
+We have $A_k(n)=c_r(n)$ with $M=6$ and $r=(r_1,r_2,r_3,r_6)=(-k,-k,-k,k)$. Three simplifications
+hold for every $k$:
+\[
+\sum_{\delta\mid 6}\delta r_\delta=0,\qquad \sum_{\delta\mid 6}r_\delta=-2k,\qquad
+\prod_{\delta\mid 6}\delta^{|r_\delta|}=2^{2k}3^{2k}.
+\]
+For $m\in\{6,12,18\}$ we have $\kappa=1$. Since $\sum\delta r_\delta=0$, the set $P_{m,r}(t)$
+consists of the residues $ts \bmod m$; every invertible square $s$ modulo $24m$ satisfies
+$s\equiv1\pmod{24}$, so $ts\equiv t\pmod m$ in each of our cases
+(for $m=18$, $t=15$ because $18\mid 15\cdot 24$), and $P_{m,r}(t)=\{t\}$.
+Thus each progression can be treated on its own.
+
+Condition (6) of $\Delta^{*}$ holds because $s=2k$ is even and $j=9^{k}\equiv1\pmod 8$.
+Conditions (1)--(4) are immediate for $N\in\{6,12\}$. Condition (5) requires
+$\frac{24m}{\gcd(24t,24m)}=\frac{m}{\gcd(t,m)}$ to divide $N$, which gives $N=6$ for
+$(m,t)=(12,10),(6,5),(18,15)$ and forces $N=12$ for $(m,t)=(12,7),(12,11)$.
+
+We take $r'=(a,0,\dots,0)$, so that $p^{*}_{r'}(\gamma_\delta)=a/24$ for every $\delta\mid N$
+and, with $[\Gamma:\Gamma_0(6)]=12$ and $[\Gamma:\Gamma_0(12)]=24$,
+\[
+\nu=\frac{(a-2k)\,[\Gamma:\Gamma_0(N)]-a}{24}-\frac tm .
+\]
+Table~\ref{tab} lists the values $p_{m,r}(\gamma_\delta)$, the smallest admissible $a$, and $\nu$.
+In every case the minimum of $p_{m,r}$ is attained at $\delta=1$ and equals $-a/24$, so
+$p_{m,r}(\gamma_\delta)+p^{*}_{r'}(\gamma_\delta)\ge0$ for all $\delta\mid N$.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcclccc@{}}
+\toprule
+congruence & $N$ & $\delta\mid N$ & $p_{m,r}(\gamma_\delta)$ & $a$ & $\nu$ & $\lfloor\nu\rfloor$\\
+\midrule
+$A_6(12n+10)\equiv0 \ (3^5)$ & $6$ & $1,2,3,6$ & $-5,\ -\tfrac12,\ -1,\ 0$ & $120$ & $\tfrac{289}{6}$ & $48$\\
+$A_3(12n+7)\equiv0 \ (3^4)$ & $12$ & $1,2,3,4,6,12$ & $-\tfrac52,\ -\tfrac14,\ -\tfrac12,\ -\tfrac14,\ 0,\ 0$ & $60$ & $\tfrac{611}{12}$ & $50$\\
+$A_3(12n+11)\equiv0 \ (3^4)$ & $12$ & $1,2,3,4,6,12$ & $-\tfrac52,\ -\tfrac14,\ -\tfrac12,\ -\tfrac14,\ 0,\ 0$ & $60$ & $\tfrac{607}{12}$ & $50$\\
+$A_4(6n+5)\equiv0 \ (3^3)$ & $6$ & $1,2,3,6$ & $-\tfrac53,\ -\tfrac23,\ -\tfrac13,\ 0$ & $40$ & $\tfrac{27}{2}$ & $13$\\
+$A_7(12n+11)\equiv0 \ (3^3)$ & $12$ & $1,2,3,4,6,12$ & $-\tfrac{35}6,\ -\tfrac7{12},\ -\tfrac76,\ -\tfrac7{12},\ 0,\ 0$ & $140$ & $\tfrac{477}{4}$ & $119$\\
+$A_8(18n+15)\equiv0 \ (3^5)$ & $6$ & $1,2,3,6$ & $-10,\ -4,\ -\tfrac29,\ 0$ & $240$ & $\tfrac{607}{6}$ & $101$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Data for Lemma~\ref{radu}; $M=6$, $r=(-k,-k,-k,k)$, $r'=(a,0,\dots,0)$.}\label{tab}
+\end{table}
+
+By Lemma~\ref{radu} it remains to verify each congruence for $0\le n\le\lfloor\nu\rfloor$. This
+was done in exact integer arithmetic (the largest coefficient needed is $A_8(1833)$), and all
+six congruences hold in the required ranges. This proves the congruences in
+Theorem~\ref{main}.
+
+For the sharpness statement in (1):
+$A_6(22)=6\,635\,911\,068=3^5\cdot 27\,308\,276$ and $3\nmid 27\,308\,276$.
+(Note that $A_6(10)=384\,183=3^6\cdot 527$.) \qed
+
+\section{Verification and reproducibility}
+
+The code is available at \url{https://github.com/xiao98/pds-tuple-congruences}.
+\begin{itemize}
+\item \texttt{radu.py} implements $\Delta^{*}$, $P_{m,r}(t)$, $p_{m,r}$, $p^{*}_{r'}$ and $\nu$ in
+exact rational arithmetic. As a test of the implementation it reproduces six worked examples
+from the literature (sets $P_{m,r}(t)$ and bounds $\nu$), two of them with $m$ even.
+\item \texttt{prove.py} produces Table~\ref{tab} and performs the finite verification.
+\item \texttt{pds.py} is an independent program (different code, arithmetic modulo $3^9$) which
+checks all six congruences for every index up to $30000$, that is, for more than ten times
+the range required by $\lfloor\nu\rfloor$ in each case. In each progression the minimal
+$3$-adic valuation found equals the exponent in Theorem~\ref{main}, so none of the six
+moduli can be replaced by a higher power of $3$.
+\end{itemize}
+
+\begin{remark}
+The proof has not been formalised and has not yet been checked by anyone else. I worked from
+the restatements of Lemma~\ref{radu} in \cite{W1,W2}, not from the original articles. The
+computations and this note were produced with AI assistance (Claude); the argument reduces to
+the finite check described above, which can be rerun with the public code.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Radu} S.~Radu, An algorithmic approach to Ramanujan's congruences,
+\emph{Ramanujan J.} \textbf{20} (2009), 215--251.
+\bibitem{RS} S.~Radu and J.~A.~Sellers, Congruence properties modulo 5 and 7 for the pod
+function, \emph{Int. J. Number Theory} \textbf{7} (2011), 2249--2259.
+\bibitem{W1} A.~Singh and R.~Barman, Proof of some conjectural congruences of da Silva and Sellers, arXiv:2110.14159, Section~2.
+\bibitem{W2} D.~Tang, New congruences for broken $k$-diamond partitions, arXiv:1709.02584, Section~2.
+\bibitem{YM} D.~Yaqubi and M.~Mirzavaziri, Partitions with designated summands: $k$-tuples and
+their congruences, arXiv:2611.05623v1, 2026.
+\end{thebibliography}
+
+\end{document}
